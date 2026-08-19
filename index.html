@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curadoria de criativos · Romero Benfica Advocacia · Pongui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #141414;
+    --bg-card: #1a1a1a;
+    --ink: #f4f1ea;
+    --ink-mute: #a8a39a;
+    --ink-dim: #6b6760;
+    --rule: #2a2a2a;
+    --orange: #ff6b1a;
+    --orange-soft: #ffa66d;
+    --green: #4ade80;
+    --green-soft: #86efac;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: clamp(15px, 1.5vw, 17px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img, video { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+  .wrap-tight { max-width: 880px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+  .nav-strip {
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .nav-strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { color: var(--orange); font-weight: 500; }
+
+  .hero { padding: clamp(64px, 10vw, 120px) 0 clamp(56px, 9vw, 100px); border-bottom: 1px solid var(--rule); }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: clamp(20px, 3vw, 32px);
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(34px, 6.2vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    margin-bottom: clamp(24px, 3.5vw, 36px);
+  }
+  .hero h1 em { font-style: italic; color: var(--orange-soft); font-weight: 300; }
+  .hero .lede {
+    font-size: clamp(16px, 1.8vw, 19px);
+    color: var(--ink-mute);
+    max-width: 720px;
+    line-height: 1.55;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: clamp(20px, 3vw, 32px);
+    margin-top: clamp(40px, 6vw, 64px);
+    padding-top: clamp(28px, 4vw, 36px);
+    border-top: 1px solid var(--rule);
+  }
+  .meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+  .meta-item .value {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.8vw, 19px);
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .section { padding: clamp(56px, 8vw, 100px) 0 clamp(48px, 7vw, 80px); border-bottom: 1px solid var(--rule); }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 24px;
+  }
+  .section-eyebrow .num { color: var(--orange); font-weight: 500; }
+  .section h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 4.6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: clamp(20px, 3vw, 28px);
+    max-width: 900px;
+  }
+  .section h2 em { font-style: italic; color: var(--orange-soft); font-weight: 300; }
+  .section .intro { color: var(--ink-mute); font-size: clamp(15px, 1.7vw, 18px); max-width: 720px; line-height: 1.6; }
+
+  .route-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 1px solid rgba(255, 107, 26, 0.3);
+    border-radius: 999px;
+    margin-bottom: clamp(24px, 3.5vw, 36px);
+    font-size: clamp(11px, 1.2vw, 13px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+  }
+  .route-banner .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+    flex-shrink: 0;
+  }
+
+  .criativos-grid { display: grid; gap: clamp(36px, 5vw, 60px); margin-top: clamp(40px, 6vw, 64px); }
+  .criativo {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .criativo-header {
+    padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 36px) clamp(18px, 2.5vw, 24px);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .criativo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .criativo-num {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 500;
+    color: var(--orange);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .criativo-num::before { content: "Nº "; font-size: 0.6em; color: var(--ink-dim); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
+  .criativo-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    line-height: 1.4;
+  }
+  .criativo-title {
+    font-family: var(--serif);
+    font-size: clamp(19px, 2.4vw, 26px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .criativo-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 999px;
+    color: var(--green-soft);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .criativo-body {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: clamp(24px, 3.5vw, 36px);
+    padding: clamp(22px, 3vw, 36px);
+  }
+  @media (max-width: 820px) {
+    .criativo-body { grid-template-columns: 1fr; }
+  }
+
+  .video-wrap {
+    background: #000;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    position: relative;
+    border: 1px solid var(--rule);
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+  }
+  @media (max-width: 820px) {
+    .video-wrap { max-width: 320px; }
+  }
+  .video-wrap video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; position: relative; z-index: 2; }
+  .video-wrap.loaded .video-fallback { display: none; }
+  .video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+    color: var(--ink-mute);
+    font-size: 13px;
+    line-height: 1.5;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .video-fallback span { color: var(--orange); margin-bottom: 8px; font-size: 22px; }
+
+  .criativo-details h4 {
+    font-family: var(--serif);
+    font-size: clamp(13px, 1.4vw, 15px);
+    font-weight: 500;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    margin-top: clamp(18px, 2.5vw, 22px);
+  }
+  .criativo-details h4:first-child { margin-top: 0; }
+  .criativo-details p { color: var(--ink-mute); font-size: clamp(14px, 1.5vw, 15px); line-height: 1.65; margin-bottom: 8px; }
+  .criativo-details strong { color: var(--ink); font-weight: 500; }
+
+  .source-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--green);
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(74, 222, 128, 0.4);
+    padding-bottom: 1px;
+  }
+  .source-link:hover { color: var(--green-soft); border-bottom-color: var(--green-soft); }
+
+  .cta-box {
+    margin-top: clamp(20px, 3vw, 24px);
+    padding: clamp(14px, 2vw, 18px) clamp(16px, 2.5vw, 22px);
+    background: rgba(255, 107, 26, 0.06);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 4px 4px 0;
+  }
+  .cta-box .cta-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .cta-box .cta-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(15px, 1.7vw, 17px);
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .format-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    margin-top: 4px;
+  }
+  .format-pill {
+    padding: 4px 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  .cta-summary {
+    margin-top: clamp(40px, 6vw, 60px);
+    padding: clamp(24px, 3.5vw, 36px);
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .cta-summary h4 {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  .cta-list { list-style: none; padding: 0; }
+  .cta-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-mute);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .cta-list li:last-child { border-bottom: none; }
+  .cta-list .opt-num {
+    color: var(--orange);
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 500;
+    min-width: 24px;
+    line-height: 1.4;
+  }
+  .cta-list .opt-text {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    font-size: clamp(14px, 1.6vw, 16px);
+    line-height: 1.45;
+  }
+
+  .closing { padding: clamp(64px, 9vw, 100px) 0 clamp(80px, 12vw, 140px); }
+  .closing h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 4.8vw, 56px);
+    line-height: 1.1;
+    margin-bottom: clamp(20px, 3vw, 28px);
+    letter-spacing: -0.02em;
+  }
+  .closing h2 em { font-style: italic; color: var(--orange-soft); }
+  .closing p { color: var(--ink-mute); font-size: clamp(15px, 1.7vw, 18px); line-height: 1.65; margin-bottom: 16px; max-width: 720px; }
+
+  .signature {
+    margin-top: clamp(40px, 6vw, 56px);
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-dim);
+    letter-spacing: 0.06em;
+  }
+  .signature strong { color: var(--orange); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="nav-strip">
+  <div class="wrap">
+    <span class="brand">Pongui · Marketing Jurídico</span>
+    <span>Curadoria de Criativos · Agosto 2026</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap-tight">
+    <div class="eyebrow">Material de gravação · Romero Benfica Advocacia</div>
+    <h1>Nove criativos validados pelo algoritmo para você assistir <em>antes</em> de sentar na frente da câmera.</h1>
+    <p class="lede">O plano de mídia pede volume: no mínimo oito criativos por semana na etapa 1, até o algoritmo mostrar quais três ganham. Este documento existe para que esse volume saia sem travar. São nove anúncios de advocacia ambiental e agrária que estão rodando agora no Meta, organizados pelas três portas por onde o produtor rural entra no Raio-X Ambiental: o auto de infração, o embargo que trava o negócio, e o crédito que o banco segura. Para cada um: o que faz funcionar, o esqueleto do roteiro, e como falar a mesma coisa com a voz e a credencial do Romero Benfica.</p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="label">Cliente</div>
+        <div class="value">Romero Benfica Advocacia</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Objetivo</div>
+        <div class="value">Gravação em lote</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Volume</div>
+        <div class="value">9 referências</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Fonte</div>
+        <div class="value">Meta Ad Library</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap-tight">
+    <div class="section-eyebrow"><span class="num">01</span> · Como ler este documento</div>
+    <h2>Assista aos nove, decomponha o esqueleto, grave com a sua voz.</h2>
+    <p class="intro">Nenhum dos nove vídeos é para ser copiado. São referências de <em>estrutura</em>: como o anunciante abre, em que ordem coloca as ideias, onde entra a autoridade e como fecha. O seu conteúdo é outro — vem da leitura técnica que só um escritório com engenheiro dentro da equipe consegue fazer, e do fato de que o Raio-X é produto com preço e prazo fechados, não uma consulta vaga. Cada card tem um bloco “Como adaptar para você” que reescreve o roteiro com essa diferença no centro. É ali que está o valor deste documento.</p>
+    <p class="intro" style="margin-top: 16px;">Duas observações de plataforma antes de começar. Primeiro, a Meta penaliza copy que atribui condição pessoal ao espectador (“você foi multado?”). Vários anúncios daqui usam essa abertura e ainda rodam — mas o caminho seguro, que já está previsto no plano, é falar do <em>tema</em> e não da <em>pessoa</em>: “quem recebe um auto do IBAMA costuma…” em vez de “você recebeu um auto?”. Segundo, a OAB não permite promessa de resultado: nenhum roteiro adaptado abaixo diz “vamos anular”, “desbloqueamos” ou cita valores; todos ficam no registro de “existe defesa, existe prazo, existe análise”. Dentro disso, as quatro CTAs abaixo fecham todos os vídeos.</p>
+
+    <div class="cta-summary">
+      <h4>As quatro CTAs disponíveis</h4>
+      <p style="color: var(--ink-mute); margin-bottom: 18px;">Toda gravação encerra com uma dessas quatro frases — é o gatilho final que conduz o lead para o WhatsApp. A recomendação específica para cada criativo aparece em destaque no card.</p>
+      <ul class="cta-list">
+        <li><span class="opt-num">01</span><span class="opt-text">"Para mais informações sobre este conteúdo, clique em saiba mais."</span></li>
+        <li><span class="opt-num">02</span><span class="opt-text">"Dúvidas sobre este tema? Clique em saiba mais."</span></li>
+        <li><span class="opt-num">03</span><span class="opt-text">"Se você está passando por isso, fale com um advogado especialista."</span></li>
+        <li><span class="opt-num">04</span><span class="opt-text">"Para entender os seus direitos, fale com um advogado especialista."</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ROTA A
+     ============================================ -->
+<section class="section">
+  <div class="wrap-tight">
+    <div class="section-eyebrow"><span class="num">02</span> · Rota A</div>
+    <div class="route-banner"><span class="dot"></span>Rota A · Autuado</div>
+    <h2>O auto chega por satélite. Em 72 horas o produtor procura advogado — ou paga com desconto.</h2>
+    <p class="intro">A janela desta rota é a menor e a mais valiosa do plano: entre a notificação e a trava no banco, frigorífico ou trading, o produtor está ativamente procurando quem resolva. Os três criativos abaixo atacam os três erros que ele comete nesse intervalo — pagar com desconto sem ler o auto, achar que a multa é o problema inteiro, e falar demais durante a fiscalização. Diferente de outros nichos jurídicos, a biblioteca de anúncios tem volume real de advocacia ambiental rural; não precisei adaptar de nicho vizinho. O que precisa adaptar é a geografia e o público: um vem de Minas, outro fala com empresário urbano, e o seu produtor está no Cerrado e na Amazônia Legal.</p>
+
+    <div class="criativos-grid">
+
+      <!-- CRIATIVO 01 -->
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">01</span>
+            <span class="criativo-tag">Pergunta provocativa</span>
+          </div>
+          <div class="criativo-label">Letícia Rodrigues Advocacia · Defesa ambiental</div>
+          <h3 class="criativo-title">Provocativo · “Recebeu autuação e pensou em pagar com desconto?”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-01.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>O hook não ataca o medo — ataca o <em>alívio</em>. O produtor autuado quer encerrar o assunto, e o desconto por pagamento antecipado parece a saída racional. O vídeo pega exatamente essa decisão e mostra que ela tem custo escondido: pagar é confessar, e o auto pode carregar outras penalidades além da multa (embargo, obrigação de reparação, perda de crédito). Talking head em pé, sem corte, cenário interno simples, 54 segundos. É didático sem ser lento porque cada frase responde a uma objeção que o espectador já estava pensando.</p>
+
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — pergunta que nomeia a decisão que o produtor está prestes a tomar (“pensou em pagar com desconto?”). <strong>2. Concessão</strong> — reconhece que o desconto existe e é tentador; isso compra credibilidade. <strong>3. Virada</strong> — “mas essa decisão tem consequências que vão além do valor”: prazo curto, penalidades acessórias, confissão implícita. <strong>4. Tese</strong> — antes de decidir, ler o auto inteiro com quem entende. <strong>5. CTA</strong>.</p>
+
+            <h4>Como adaptar para você</h4>
+            <p>A versão do Romero Benfica troca “analisar com cuidado” por algo que o concorrente não consegue dizer: “o auto ambiental tem duas camadas — a jurídica e a técnica. O desconto resolve a multa; não resolve o embargo, não resolve o TAC, e muitas vezes o próprio auto tem erro de coordenada, de área, de enquadramento que só aparece quando um engenheiro senta com o advogado e abre o polígono no mapa.” Roteiro sugerido: “Quem recebe um auto do IBAMA ou da SEMAD em Goiás pensa em pagar logo com o desconto. Antes disso, vale saber: a multa é a parte visível. O embargo, a trava no crédito e a reparação não vêm com desconto nenhum. Aqui no escritório o auto passa pela leitura jurídica e pela leitura técnica ao mesmo tempo — a gente confere se o satélite apontou o lugar certo antes de decidir qualquer coisa.” Quem grava pode ser a Sara ou o Daniel; se for a Sara, a frase “eu assino como responsável técnica” entra como prova. Troque o recorte geográfico (MG → GO/DF e polos de MT e MATOPIBA) e nomeie o órgão do polo: SEMAD em Goiás, SEMA em MT, SEMAS no Pará.</p>
+
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">54 seg</span><span class="format-pill">Talking head em pé</span><span class="format-pill">Legenda queimada</span></div>
+
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=2253452432110495" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Dúvidas sobre este tema? Clique em saiba mais."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CRIATIVO 02 -->
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">02</span>
+            <span class="criativo-tag">Dor situacional</span>
+          </div>
+          <div class="criativo-label">Rodrigo Bordalo Advocacia · Ambiental empresarial</div>
+          <h3 class="criativo-title">Dor em cadeia · “A multa é só a ponta do iceberg”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-02.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Trinta segundos, terno, escritório, sem corte. O que faz este criativo funcionar é a escalada: ele começa onde o espectador está (“recebeu multa”) e sobe o risco em três degraus — multa, depois denúncia criminal, depois ação de reparação que alcança o patrimônio. A metáfora do iceberg é batida, mas serve ao formato porque é visual e cabe em uma frase. É o criativo mais “quente” da rota: quem fica até o fim é quem já está com o auto na mão. Baixo volume de produção, alta intenção.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — situação concreta + alerta (“recebeu auto? cuidado”). <strong>2. Crença errada</strong> — “a maioria acha que pagar encerra”. <strong>3. Escalada</strong> — lista em ordem crescente de gravidade: multa → embargo → criminal → reparação civil. <strong>4. Freio</strong> — “antes de qualquer atitude, análise”. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Para o produtor rural, a escalada é outra e é mais concreta do que “processo milionário”: auto → embargo da área → nome na lista pública de embargos → frigorífico e trading não compram → banco não renova o custeio. Essa é a cadeia que o plano chama de “72 horas”. Roteiro: “Quando o auto ambiental chega na fazenda, a multa é o menor problema. Em poucos dias a área entra na lista de embargo, o frigorífico para de comprar, a trading para de receber, e o banco segura o crédito. Tudo encadeado. O Raio-X Ambiental que a gente faz aqui no escritório existe para mapear esse encadeamento antes de ele virar rotina — com engenheiro e advogado lendo a mesma propriedade, em prazo fechado.” O ponto de diferenciação é o <em>produto com prazo</em>: o concorrente oferece “análise”; vocês oferecem um relatório com data de entrega. Diga isso. Grave com a mesma economia do original: uma tomada, sem B-roll.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">30 seg</span><span class="format-pill">Talking head sentado</span><span class="format-pill">Sem corte</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=1090808143606689" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Se você está passando por isso, fale com um advogado especialista."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CRIATIVO 03 -->
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">03</span>
+            <span class="criativo-tag">Lista didática</span>
+          </div>
+          <div class="criativo-label">Paschoal e Zanchet Advogados · Agroambiental</div>
+          <h3 class="criativo-title">Lista · “Três frases que o produtor nunca deve dizer na fiscalização”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-03.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Gravado no campo, em pé na lavoura, 45 segundos. A estrutura de lista numerada é a mais fácil de reter e a mais fácil de gravar — cada item é um bloco independente, dá para errar um e regravar só ele. E o conteúdo é raro: em vez de falar do processo depois do auto, fala do <em>momento</em> da fiscalização, quando o produtor ainda pode evitar que o auto nasça torto. As três frases (“eu não sabia”, “pode entrar à vontade”, “foi meu funcionário”) são exatamente o que o produtor diz, e cada uma tem um porquê jurídico curto. É o criativo que o produtor salva e manda no grupo do sindicato.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — número + promessa prática (“três frases que você nunca deve dizer quando o fiscal chega”). <strong>2. Item 1 / por quê</strong>. <strong>3. Item 2 / por quê</strong>. <strong>4. Item 3 / por quê</strong> — cada item com uma frase de explicação, nunca duas. <strong>5. Fecho</strong> — “a fiscalização tem regra e o produtor tem direito”. <strong>6. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Mantenha a estrutura e troque o conteúdo pela lista que só vocês têm repertório para fazer: “três coisas que o fiscal precisa ter escrito no auto para ele valer” — coordenada georreferenciada da área, descrição do fato com enquadramento legal correto, e assinatura/identificação de quem lavrou. Ou a versão técnica: “três erros de satélite que a gente encontra em autos de desmatamento” (polígono que pega área consolidada, data de imagem anterior à supressão, classificação de pastagem como vegetação nativa). Roteiro: “Quando o auto do IBAMA chega por satélite, ele precisa provar três coisas. Se faltar uma, tem defesa. Primeira: a coordenada bate com a área? Segunda: a imagem é da data certa? Terceira: o que o satélite classificou como vegetação nativa é nativa mesmo? Quem confere isso aqui no escritório é engenheiro, não só advogado.” Grave no campo se puder — é o formato que mais aproxima do público e é o único dos nove que não precisa de escritório atrás.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">45 seg</span><span class="format-pill">Gravado no campo</span><span class="format-pill">Lista numerada em tela</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=1349589706673233" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Para mais informações sobre este conteúdo, clique em saiba mais."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ROTA B
+     ============================================ -->
+<section class="section">
+  <div class="wrap-tight">
+    <div class="section-eyebrow"><span class="num">03</span> · Rota B</div>
+    <div class="route-banner"><span class="dot"></span>Rota B · Embargado</div>
+    <h2>A multa dói uma vez. O embargo dói todo mês — no frigorífico, na trading e no banco.</h2>
+    <p class="intro">Embargo é a penalidade que o produtor menos entende e mais sofre: ele acha que resolveu quando pagou a multa ou quando o CAR foi aprovado, e descobre que a área continua na lista. Os três criativos desta rota trabalham essa confusão por ângulos diferentes — um explica a cadeia de consequências, um atinge o caso específico (CAR ok, embargo ativo) e um apresenta uma tese nova (prescrição do embargo) que muda a conversa de “pagar” para “revisar”. Os três vêm de escritórios que atuam em MT e região amazônica; a adaptação aqui é menos de geografia e mais de produto: nenhum deles tem um Raio-X com preço e prazo para oferecer como primeiro passo, vocês têm.</p>
+
+    <div class="criativos-grid">
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">04</span>
+            <span class="criativo-tag">Educacional</span>
+          </div>
+          <div class="criativo-label">Aline França Advocacia Ambiental · Defesa administrativa</div>
+          <h3 class="criativo-title">Educacional · “A sanção para o escoamento, trava o financiamento — e tem defesa”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-04.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Trinta segundos gravados no celular, estilo selfie, sem cenário. Não é o mais bonito dos nove e é justamente por isso que entra: prova que o formato funciona sem produção. O roteiro faz o movimento clássico que o plano pede — nomeia as três consequências reais da sanção (escoamento, financiamento, regularização), nomeia o erro (“achar que não há alternativa”) e aponta a saída com base legal (ampla defesa, prazos e formalidades que o órgão precisa cumprir). Tudo em registro informativo, sem promessa. É o vídeo mais “seguro” da rota para quem está começando a gravar.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — o que a sanção faz na prática: para escoamento, impede crédito, trava a regularização. <strong>2. Erro comum</strong> — “uma vez lavrado, não há alternativa”. <strong>3. Base</strong> — todo processo tem ampla defesa; o órgão tem prazo e forma a cumprir. <strong>4. Tese</strong> — muitas sanções caem por vício de forma ou de prova. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>A versão de vocês leva a mesma estrutura para a propriedade inteira, não para o auto isolado. Roteiro: “Embargo não é só uma área marcada no mapa. Na prática ele para o escoamento — frigorífico e trading consultam a lista antes de comprar — e segura o crédito, porque o banco consulta a mesma lista. O erro é achar que, uma vez embargado, só resta esperar. Embargo tem processo, tem prazo, tem defesa, e muitos são mantidos ativos por erro de cadastro ou de polígono. Antes de qualquer medida, a gente faz o Raio-X Ambiental da propriedade: engenheiro e advogado cruzam o que está nos sistemas públicos com o que existe no chão, e entregam um relatório com o que pode ser feito e em quanto tempo.” Aqui a credencial aparece como método (as duas leituras juntas) e o produto aparece como primeiro passo com prazo. Grave no mesmo estilo do original, celular na mão, para que o primeiro lote saia rápido.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">30 seg</span><span class="format-pill">Selfie no celular</span><span class="format-pill">Zero produção</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=2039658980758517" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Para entender os seus direitos, fale com um advogado especialista."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">05</span>
+            <span class="criativo-tag">Match direto</span>
+          </div>
+          <div class="criativo-label">Ayslan Moraes Advogados Associados · Mato Grosso</div>
+          <h3 class="criativo-title">Situação exata · “CAR aprovado, mas o embargo continua ativo na SEMA-MT?”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-05.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Este é o criativo mais cirúrgico da seleção: ele descreve um caso tão específico (CAR aprovado + embargo estadual ainda ativo + propriedade em MT) que quem se reconhece já está qualificado. Usa fita zebrada de “EMBARGO” como objeto de cena — um prop barato que resolve o visual de 34 segundos de talking head. O texto ainda lista os requisitos do atendimento (“este atendimento é para quem tem…”), o que filtra curioso e entrega lead pronto. Custo por lead mais alto, conversa muito mais curta.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — pergunta com a situação exata, com nome do órgão e do estado. <strong>2. Consequência</strong> — “mesmo com CAR ok, o embargo continua gerando impacto: crédito, negociação, produção”. <strong>3. Filtro</strong> — “isto é para quem tem: propriedade em X, CAR aprovado, embargo ativo, sem processo em andamento”. <strong>4. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Grave uma versão por polo do plano, mudando só o órgão e o estado: SEMAD (GO), SEMA-MT (Sorriso, Sinop, Lucas), SEMAS (PA), INEMA (BA, para LEM e Barreiras). O corpo é o mesmo: “CAR aprovado e a área ainda está embargada no sistema? Isso é mais comum do que parece — o CAR é uma coisa, o embargo é outro processo, e eles não conversam sozinhos. Enquanto o embargo está ativo, frigorífico, trading e banco veem a mesma tela. No Romero Benfica a gente começa pelo Raio-X Ambiental: engenheiro confere o polígono embargado contra o CAR e a imagem atual; advogado lê o processo do embargo. Em prazo fechado você sabe o que está travando e qual o caminho.” Mantenha o filtro final do original (“isto é para quem tem…”) — ele custa alcance e devolve qualidade, que é exatamente o que a etapa 1 do plano precisa medir. Fita de embargo na mão ou na mesa vale como única produção.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">34 seg</span><span class="format-pill">Talking head + prop</span><span class="format-pill">Filtro de público no texto</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=3197336017120861" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Se você está passando por isso, fale com um advogado especialista."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">06</span>
+            <span class="criativo-tag">Oportunidade desconhecida</span>
+          </div>
+          <div class="criativo-label">Maccari de Camargo · Agroadvogada</div>
+          <h3 class="criativo-title">Tese nova · “O TRF1 decidiu: embargo ambiental também prescreve”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-06.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Notícia jurídica transformada em criativo: o IRDR 94 do TRF1 fixou que o embargo pode ser alcançado pela prescrição, e o vídeo traduz isso em uma frase que o produtor entende — quem carrega restrição há anos sem solução pode ter caminho novo. Quarenta e um segundos, talking head em escritório. A força está no <em>timing</em>: o acórdão nem foi publicado e ela já está explicando. Este é o ângulo de autoridade intelectual — mostra que o escritório lê decisão antes do mercado. É também o mais delicado para OAB: o vídeo acerta ao dizer “cada caso deve ser analisado” e ao não prometer nada.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — a decisão, em uma frase leiga (“o tribunal decidiu que embargo também prescreve”). <strong>2. Quem isso afeta</strong> — “quem enfrenta restrição há anos sem solução definitiva”. <strong>3. Escopo</strong> — vale para processos federais (IBAMA, ICMBio). <strong>4. Ressalva OAB</strong> — cada caso é um caso, mas pode impactar milhares de processos. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Este formato é o que vocês vão repetir sempre que sair decisão ou norma nova — e o plano já tem a próxima na mão: a Resolução CMN 5.303 e a data de 4 de janeiro de 2027 para imóveis acima de 15 módulos. Para a Rota B, grave a versão do IRDR 94 com a sua leitura: “O TRF1 firmou que embargo ambiental também prescreve. Quem tem área embargada pelo IBAMA há mais de cinco anos, sem movimentação, precisa revisar o processo agora — não para pagar, para questionar. A análise começa pela linha do tempo do embargo e pela situação atual da área no satélite; é isso que o Raio-X Ambiental entrega, com advogado e engenheiro no mesmo relatório.” A diferença de vocês aqui não é o conhecimento da tese (qualquer ambientalista vai comentar) — é a capacidade de dizer, no mesmo vídeo, que a leitura técnica da área faz parte do diagnóstico. Use o cuidado do original: “cada caso deve ser analisado” fica no roteiro.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">41 seg</span><span class="format-pill">Talking head</span><span class="format-pill">Gancho de notícia</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=902901872151736" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Para entender os seus direitos, fale com um advogado especialista."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ROTA C
+     ============================================ -->
+<section class="section">
+  <div class="wrap-tight">
+    <div class="section-eyebrow"><span class="num">04</span> · Rota C</div>
+    <div class="route-banner"><span class="dot"></span>Rota C · Crédito</div>
+    <h2>O banco consulta o satélite antes de você. Em janeiro de 2027, isso vira regra para toda fazenda acima de 15 módulos.</h2>
+    <p class="intro">Esta é a rota preventiva do plano e a única com data: Resolução CMN 5.268, escalonada pela 5.303, faz o banco checar satélite e CAR antes de liberar crédito — obrigatório para imóveis acima de 15 módulos em 4 de janeiro de 2027, e para 4 a 15 módulos em julho. O produtor do Centro-Sul, base do escritório, vai descobrir isso na renovação do custeio. Os três criativos trabalham o mesmo medo por três formas: a descoberta tardia (“só soube quando o crédito foi negado”), o checklist (“o que conferir antes de ir ao banco”) e a provocação jurídica (“a lei diz inscrito, não aprovado”). É a rota onde a biblioteca tem mais volume — e onde mais gente fala de CAR sem ter engenheiro para ler o CAR. A adaptação aqui é toda sobre isso.</p>
+
+    <div class="criativos-grid">
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">07</span>
+            <span class="criativo-tag">Descoberta tardia</span>
+          </div>
+          <div class="criativo-label">Fonseca Advocacia · Regularização rural</div>
+          <h3 class="criativo-title">Dor situacional · “Só descobre o problema quando o crédito é negado”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-07.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Gravado ao ar livre, duas pessoas em quadro, conversa em vez de monólogo. O hook é uma cena que todo produtor conhece: a linha de crédito negada, e o gerente sem conseguir explicar por quê. A virada é simples e forte — “na maioria das vezes, a questão não está no banco” — e a lista de causas é concreta (CAR inconsistente, Reserva Legal não delimitada, embargo). Fecha com a ideia de regularizar no <em>momento certo</em>, que é o posicionamento preventivo do Raio-X. É o criativo que ensina vocês a falar de crédito sem parecer banco.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — a cena: “muitos produtores só descobrem o problema quando o crédito é negado”. <strong>2. Virada</strong> — “e a questão não está no banco”. <strong>3. Causas</strong> — três ou quatro pendências ambientais nomeadas. <strong>4. Posicionamento</strong> — regularizar no momento certo evita bloqueio. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Vocês têm o que este criativo não tem: a data. Roteiro: “Em janeiro de 2027 o banco passa a consultar o satélite antes de liberar crédito para fazenda acima de 15 módulos. Muita gente só vai descobrir que tem pendência quando o custeio não sair — e o gerente não vai saber explicar, porque o problema não está no banco. Está no CAR, no polígono de Reserva Legal, num embargo antigo que ninguém baixou. O Raio-X Ambiental é a forma de descobrir isso antes do banco: engenheiro confere a propriedade no satélite e no CAR, advogado confere os sistemas do órgão, e vocês recebem um relatório com prazo para saber se a fazenda passa ou não passa na consulta.” Se gravarem em dupla (Sara e Daniel), este é o formato certo para isso: uma pessoa coloca a cena, a outra explica a causa. Grave ao ar livre se possível — o original ganha muito por não ter escritório atrás.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">Formato longo</span><span class="format-pill">Duas pessoas em quadro</span><span class="format-pill">Ao ar livre</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=4672180123067305" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Dúvidas sobre este tema? Clique em saiba mais."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">08</span>
+            <span class="criativo-tag">Checklist</span>
+          </div>
+          <div class="criativo-label">Antony Martines Advocacia · Crédito rural</div>
+          <h3 class="criativo-title">Checklist · “Recibo do CAR não é imóvel regular: 12 conferências antes do banco”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-08.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Homem de chapéu, céu aberto, mãos falando junto — é o mais “do campo” dos três de crédito, e o que mais se parece com o público. O roteiro é um mecanismo de lead magnet dentro do vídeo: ele afirma a verdade incômoda (recibo não é regularidade), explica por quê (o banco cruza bases públicas e a pendência aparece quando o dinheiro já é urgente), e oferece uma lista de 12 conferências. A lista é o gancho; ninguém precisa ver as 12 no vídeo. E fecha com “conteúdo informativo, sem promessa de resultado” — a ressalva OAB dita em voz alta, o que é raro e vale copiar.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — afirmação que desmonta uma crença (“recibo do CAR não é sinônimo de regular”). <strong>2. Por quê</strong> — o que o banco consulta e quando a pendência aparece. <strong>3. Oferta de conteúdo</strong> — “reuni N conferências para fazer antes de procurar o banco”. <strong>4. Ressalva</strong> — informativo, sem promessa. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>A lista de vocês é mais curta e mais técnica, porque tem engenheiro assinando: “Antes de pedir crédito em 2027, cinco conferências que a gente faz no Raio-X: o polígono do CAR bate com a cerca? A Reserva Legal está delimitada e averbada? Tem embargo ativo em nome da propriedade ou do CPF? A imagem de satélite mais recente mostra supressão depois de 2008? A APP está com a vegetação que o sistema acha que tem?” Roteiro: “Recibo do CAR não quer dizer que a fazenda está regular — e em janeiro de 2027 o banco vai conferir isso por satélite antes de liberar o custeio. Aqui no escritório o Raio-X Ambiental faz cinco conferências, com engenheiro e advogado, e entrega um relatório com prazo. Conteúdo informativo, sem promessa de resultado.” Mantenha a ressalva falada — ela protege e passa seriedade. Grave de chapéu e ao ar livre se quem gravar se sentir confortável; se não, a estrutura funciona igual no escritório.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">~40 seg</span><span class="format-pill">Talking head ao ar livre</span><span class="format-pill">Ressalva OAB falada</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=1774317270239324" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Para mais informações sobre este conteúdo, clique em saiba mais."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="criativo">
+        <header class="criativo-header">
+          <div class="criativo-top">
+            <span class="criativo-num">09</span>
+            <span class="criativo-tag">Provocação jurídica</span>
+          </div>
+          <div class="criativo-label">Soares & Guerra · Assessoria Jurídica do Agronegócio</div>
+          <h3 class="criativo-title">Provocativo · “CAR ‘aguardando análise’? A lei diz inscrito, não aprovado”</h3>
+        </header>
+        <div class="criativo-body">
+          <div class="video-wrap">
+            <div class="video-fallback"><span>▶</span>Carregando vídeo…</div>
+            <video controls preload="metadata" src="criativos/pongui-criativo-09.mp4"></video>
+          </div>
+          <div class="criativo-details">
+            <h4>Por que esse foi escolhido</h4>
+            <p>Formato de programa (“Café com Agro”), mais longo, com um argumento jurídico real levado até o fim: a lei exige CAR <em>inscrito</em> para crédito, não analisado; quem inscreve é o produtor, quem analisa é o Estado, e o Decreto 7.830 diz que enquanto o órgão não se manifesta a inscrição vale para todos os fins. É o único dos nove que ensina o produtor a <em>discutir</em> com o banco — e isso gera um tipo de respeito diferente. Também mostra como sustentar 60 segundos ou mais sem perder o espectador: uma tese, uma palavra-chave (“inscrito”), repetição com ritmo.</p>
+            <h4>Estrutura do roteiro a copiar</h4>
+            <p><strong>1. Hook</strong> — situação + alívio (“CAR aguardando análise? isso não é problema seu”). <strong>2. Palavra-chave</strong> — “a lei exige inscrito. Não analisado. Não aprovado. Inscrito.” <strong>3. Lógica</strong> — quem inscreve é você, quem analisa é o Estado; você não pode pagar pela fila. <strong>4. Base legal</strong> — decreto citado em uma frase. <strong>5. CTA</strong>.</p>
+            <h4>Como adaptar para você</h4>
+            <p>Vocês podem gravar este exatamente como está — a tese é pública — mas o que o diferencia é a segunda metade, que o original não tem: “inscrito” resolve a fila do Estado, não resolve o satélite. Roteiro: “Seu CAR está ‘aguardando análise’ e o banco reclamou? A lei exige CAR inscrito, não analisado — fila do Estado não é problema seu. Mas atenção: a partir de janeiro de 2027 o banco não vai olhar só o CAR. Vai olhar a imagem de satélite da fazenda. E aí não adianta estar inscrito se o polígono tem erro ou se aparece supressão. O Raio-X Ambiental confere as duas coisas juntas — o jurídico do cadastro e o técnico da área — antes do banco conferir.” É aqui que o engenheiro dentro do escritório deixa de ser detalhe e vira o argumento. Este vídeo pede mais ensaio que os outros; grave por último no lote, quando a fala já estiver solta.</p>
+            <div class="format-pills"><span class="format-pill">Vertical 9:16</span><span class="format-pill">Formato longo</span><span class="format-pill">Cenário de programa</span><span class="format-pill">Tese com base legal</span></div>
+            <a class="source-link" href="https://www.facebook.com/ads/library/?id=1396320702681304" target="_blank" rel="noopener">Ver na Meta Ad Library →</a>
+            <div class="cta-box">
+              <div class="cta-label">CTA recomendada</div>
+              <div class="cta-text">"Para entender os seus direitos, fale com um advogado especialista."</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap-tight">
+    <div class="section-eyebrow"><span class="num">05</span> · Próximo passo</div>
+    <h2>Assista aos nove antes do primeiro lote. Depois, grave oito por semana.</h2>
+    <p>A recomendação operacional é simples: quem for gravar — Sara, Daniel ou os dois — assiste aos nove vídeos de uma vez, sem pausar para anotar, e depois volta só nos blocos “Como adaptar para você”. A primeira sessão deve cobrir um criativo de cada rota (sugestão: 04, 03 e 07 — os três de menor produção), para que a etapa 1 do plano tenha variação desde a primeira semana. Os formatos de lista (03, 08) e de decisão nova (06) são os mais fáceis de repetir com conteúdo diferente; use-os para manter o volume nas semanas em que a agenda apertar.</p>
+    <p>Em todos os roteiros adaptados a mesma frase aparece de formas diferentes: engenheiro e advogado lendo a mesma propriedade, e um relatório com prazo. Essa é a posição que o Romero Benfica ocupa e que nenhum dos nove anunciantes consegue ocupar. Quanto mais cedo ela aparecer em cada vídeo, menos a campanha depende do preço da atenção e mais depende do que vocês já são.</p>
+    <div class="signature">
+      <strong>Pongui · Marketing Jurídico</strong> · Curadoria Romero Benfica Advocacia · Agosto 2026
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.video-wrap').forEach(wrap => {
+    const v = wrap.querySelector('video');
+    if (!v) return;
+    const markLoaded = () => wrap.classList.add('loaded');
+    v.addEventListener('loadedmetadata', markLoaded);
+    v.addEventListener('loadeddata', markLoaded);
+    if (v.readyState >= 1) markLoaded();
+  });
+</script>
+
+</body>
+</html>
